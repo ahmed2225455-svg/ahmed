@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهد بحرية - سمكة وهي بتتدق من أحمد سعيد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a3d62 0%, #1e5799 50%, #207cca 100%);
+            color: white;
+            min-height: 100vh;
+            background-attachment: fixed;
+            transition: background 0.5s ease;
+        }
+        
+        body.dark {
+            background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navbar */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: #4ecdc4;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4ecdc4;
+        }
+        
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Video Container */
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+        
+        .streamable-embed {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+        }
+        
+        .streamable-embed iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .ripple {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMTIgMTJIMzZWMzZIMTJWMzBIMTJWMTJaIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjEiLz48L3N2Zz4=');
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        /* Fish Animation */
+        .fish {
+            position: absolute;
+            animation: swim 18s linear infinite;
+            z-index: 5;
+        }
+        
+        @keyframes swim {
+            0% { transform: translateX(-150px) rotate(0deg); }
+            100% { transform: translateX(calc(100vw + 150px)) rotate(360deg); }
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: #4ecdc4;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #4ecdc4;
+        }
+        
+        .copyright {
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .mobile-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                padding: 20px;
+                display: none;
+                z-index: 999;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .mobile-menu a {
+                display: block;
+                padding: 15px;
+                color: white;
+                text-decoration: none;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-fish"></i>
+                <span>مشاهد بحرية</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#">الرئيسية</a>
+                <a href="#">مقاطع فيديو</a>
+                <a href="#">عن الصيد</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+            
+            <div class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#">الرئيسية</a>
+        <a href="#">مقاطع فيديو</a>
+        <a href="#">عن الصيد</a>
+        <a href="#">اتصل بنا</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>سمكة وهي بتتدق من أحمد سعيد <i class="fas fa-fish"></i></h1>
+            <p>لحظة امساك أحمد سعيد بسمكة وهي بتتدق من سيادة الموسيقار</p>
+            
+            <!-- Video Container -->
+            <div class="video-container">
+                <div class="streamable-embed">
+                    <iframe 
+                        allow="fullscreen" 
+                        allowfullscreen 
+                        src="https://streamable.com/e/uxil6c?">
+                    </iframe>
+                </div>
+                <div class="ripple"></div>
+                <div class="fish" style="top: 40%; left: 5%; animation-delay: 0s;">
+                    <i class="fas fa-fish text-3xl text-orange-400"></i>
+                </div>
+                <div class="fish" style="top: 70%; left: 15%; animation-delay: 4s;">
+                    <i class="fas fa-fish text-3xl text-blue-300"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>اكتشف عالم الصيد البحري</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-water"></i>
+                    <h3>مشاهد بحرية خلابة</h3>
+                    <p>استمتع بمشاهد بحرية استثنائية من أعماق المحيطات والبحار</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3>أفضل مقاطع الفيديو</h3>
+                    <p>مجموعة مختارة من أفضل مقاطع فيديو الصيد من حول العالم</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>نصائح وخبرات</h3>
+                    <p>تعلم من خبراء الصيد وتقنيات الصيد الحديثة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fas fa-fish"></i> مشاهد بحرية
+            </div>
+            
+            <p>استكشف عالم الصيد البحري المثير عبر مقاطع الفيديو عالية الجودة</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 مشاهد بحرية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        });
+        
+        // Dark Mode based on time
+        const hour = new Date().getHours();
+        if (hour >= 18 || hour <= 6) {
+            document.body.classList.add('dark');
+        }
+        
+        // Fish animation
+        function createFish() {
+            const videoContainer = document.querySelector('.video-container');
+            for (let i = 0; i < 5; i++) {
+                const fish = document.createElement('div');
+                fish.className = 'fish';
+                fish.innerHTML = '<i class="fas fa-fish" style="font-size: 24px; color: ' + getRandomColor() + '"></i>';
+                fish.style.top = Math.random() * 80 + 10 + '%';
+                fish.style.left = Math.random() * 100 + '%';
+                fish.style.animationDelay = Math.random() * 15 + 's';
+                fish.style.animationDuration = (15 + Math.random() * 15) + 's';
+                videoContainer.appendChild(fish);
+            }
+        }
+        
+        function getRandomColor() {
+            const colors = ['#ff9a3c', '#ff6b6b', '#4ecdc4', '#6c5ce7', '#fdcb6e'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Initialize
+        window.addEventListener('load', function() {
+            createFish();
+        });
+    </script>
+</body>
+</html>
